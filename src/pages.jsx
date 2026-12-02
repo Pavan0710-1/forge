@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Calendar, Check, Clock, Dumbbell, Plus } from 'lucide-react';
 import { brand, classTypes, faqs, images, programmes, trainers } from './content.mjs';
-import { Button, Kicker, Modal, PageIntro } from './ui.jsx';
+import { Button, Link, Kicker, Modal, PageIntro } from './ui.jsx';
+import { siteUrl } from './paths.js';
 
 export function Programmes() {
   return <>
     <PageIntro eyebrow="Training programmes" title="FIND YOUR" accent="WORK."><p>Build your foundation under the bar, move through the arena or find your rhythm in a group.</p></PageIntro>
     <section className="wrap section editorial-programmes">{programmes.map((item, index) => <article key={item.id} className="editorial-programme">
-      <a href={'/' + item.id} className="editorial-photo photo-link" aria-label={item.name} data-reveal><img src={item.image} alt="" loading={index > 0 ? 'lazy' : 'eager'} /></a>
-      <div><Kicker>{item.code} / Training discipline</Kicker><h2>{item.name}<em>.</em></h2><p>{item.summary}</p><a className="text-link" href={'/' + item.id}>Explore {item.name.toLowerCase()} <ArrowUpRight size={17} /></a></div>
+      <Link href={'/' + item.id} className="editorial-photo photo-link" aria-label={item.name} data-reveal><img src={siteUrl(item.image)} alt="" loading={index > 0 ? 'lazy' : 'eager'} /></Link>
+      <div><Kicker>{item.code} / Training discipline</Kicker><h2>{item.name}<em>.</em></h2><p>{item.summary}</p><Link className="text-link" href={'/' + item.id}>Explore {item.name.toLowerCase()} <ArrowUpRight size={17} /></Link></div>
     </article>)}
     <div className="inline-cta"><p>Find a sample schedule for the kit you have.</p><Button href="/planner">Open training planner <ArrowRight size={18} /></Button></div></section>
   </>;
@@ -22,7 +23,7 @@ export function Programme({ id }) {
     <section className={'wrap section detail-layout detail-' + id}>
       <div><Kicker>{item.name}</Kicker><h2>{strength ? 'EVERY REP COUNTS.' : 'TRAIN THE WHOLE SYSTEM.'}</h2><p>{strength ? 'Start with the patterns you can repeat well. Controlled reps and manageable loads make it easier to develop reliable lifting technique.' : 'Alternate deliberate strength work with scalable bouts of conditioning. Use effort and recovery as the dials, then find a pace you can repeat.'}</p></div>
       <ol className="number-list">{item.sessions.map((session, index) => <li key={session}><span className="meta">0{index + 1}</span><strong>{session}</strong></li>)}</ol>
-      <a className="text-link" href={'/facilities?zone=' + id}>Explore the training zone <ArrowUpRight size={17} /></a>
+      <Link className="text-link" href={'/facilities?zone=' + id}>Explore the training zone <ArrowUpRight size={17} /></Link>
     </section>
   </>;
 }
@@ -31,8 +32,8 @@ export function Trainers() {
   return <>
     <PageIntro eyebrow="Personal trainers" title="THE WORK" accent="CREW."><p>Three fictional coaching profiles, each with a different approach to training.</p></PageIntro>
     <section className="wrap section trainers-grid">{trainers.map(person => <article className="trainer" id={person.id} key={person.id}>
-      <div className="trainer-image" data-reveal><img src={person.image} alt={'Fictional trainer ' + person.name} width="768" height="512" loading="lazy" /></div>
-      <Kicker>{person.focus}</Kicker><h2>{person.name}</h2><p>{person.bio}</p><a className="text-link" href="/timetable">See sample classes <ArrowUpRight size={17} /></a>
+      <div className="trainer-image" data-reveal><img src={siteUrl(person.image)} alt={'Fictional trainer ' + person.name} width="768" height="512" loading="lazy" /></div>
+      <Kicker>{person.focus}</Kicker><h2>{person.name}</h2><p>{person.bio}</p><Link className="text-link" href="/timetable">See sample classes <ArrowUpRight size={17} /></Link>
     </article>)}</section>
   </>;
 }
@@ -49,7 +50,7 @@ export function Classes() {
 export function About() {
   return <>
     <PageIntro eyebrow="About FORGE" title="A PLACE TO" accent="DO THE WORK." image={images.hero}><p>FORGE imagines a performance gym built around movement, good coaching and a sense of purpose.</p></PageIntro>
-    <section className="wrap section about-story"><h2>BUILT AS A<br /><em>DEMONSTRATION.</em></h2><div><p>{brand.disclosure}</p><p>The project explores how a fitness business could connect its campaign, physical space and everyday decisions through an interactive website.</p><p>The gym, coaches, schedules and prices are fictional. Programme, membership and booking tools operate entirely in your browser.</p><a className="text-link" href={brand.agencyUrl}>Visit PAVANP <ArrowUpRight size={17} /></a></div></section>
+    <section className="wrap section about-story"><h2>BUILT AS A<br /><em>DEMONSTRATION.</em></h2><div><p>{brand.disclosure}</p><p>The project explores how a fitness business could connect its campaign, physical space and everyday decisions through an interactive website.</p><p>The gym, coaches, schedules and prices are fictional. Programme, membership and booking tools operate entirely in your browser.</p><Link className="text-link" href={brand.agencyUrl}>Visit PAVANP <ArrowUpRight size={17} /></Link></div></section>
   </>;
 }
 
@@ -63,7 +64,7 @@ export function Trial() {
   const [submitted, setSubmitted] = useState(false);
   const selected = trialOptions.find(item => item.id === choice);
   return <section className="trial-page">
-    <div className="trial-photo"><img src={images.functional} alt="Athlete using battle ropes in an industrial gym" width="768" height="512" /></div>
+    <div className="trial-photo"><img src={siteUrl(images.functional)} alt="Athlete using battle ropes in an industrial gym" width="768" height="512" /></div>
     <div className="trial-content"><Kicker>Free trial demonstration</Kicker><h1 className="display">FIRST<br />SESSION<em>.</em></h1><p>Choose a sample introduction. No personal details, appointments or payments are involved.</p>
       <form onSubmit={event => { event.preventDefault(); setSubmitted(true); }}>
         <fieldset className="plain-fieldset trial-options"><legend>Choose a trial experience</legend>{trialOptions.map(item => <label className="trial-option" key={item.id}><input type="radio" name="trial" checked={choice === item.id} onChange={() => setChoice(item.id)} /><item.icon size={21} /><span><strong>{item.title}</strong><small>{item.detail}</small></span></label>)}</fieldset>
@@ -77,7 +78,7 @@ export function Trial() {
 export function FAQ() {
   return <>
     <PageIntro eyebrow="Frequently asked questions" title="GOOD TO" accent="KNOW."><p>How the FORGE experience works and what its demo tools do.</p></PageIntro>
-    <section className="wrap section faq-layout"><div><Kicker>Need more information?</Kicker><a className="text-link" href="/contact">Go to contact <ArrowUpRight size={17} /></a></div><div className="faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<Plus size={21} /></summary><p>{answer}</p></details>)}</div></section>
+    <section className="wrap section faq-layout"><div><Kicker>Need more information?</Kicker><Link className="text-link" href="/contact">Go to contact <ArrowUpRight size={17} /></Link></div><div className="faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<Plus size={21} /></summary><p>{answer}</p></details>)}</div></section>
   </>;
 }
 

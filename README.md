@@ -36,3 +36,9 @@ Content is exported as plain data from a single module so it can be migrated to 
 ## Host the site
 
 Run `npm ci` and `npm run build`, then publish `dist/` to a static host at the root of the approved domain. Each route has an HTML entry with pre-rendered page content, metadata and the shared asset bundle. Enable directory index serving and use `404.html` for missing paths. Confirm direct navigation, including `/facilities` and `/timetable`, before connecting the approved domain. No database, server secrets, checkout service, external fonts or APIs are required.
+
+### GitHub Pages
+
+In the repository's **Settings → Pages**, choose **GitHub Actions** as the source. The workflow in `.github/workflows/pages.yml` builds, tests and publishes `dist/` on pushes to `main`. Run the workflow manually from **Actions** if Pages was enabled after the last push. The workflow detects the Pages URL and builds for its path.
+
+In **Settings → Pages → Custom domain**, save `fitness.pavanp.me`. In the DNS zone for `pavanp.me`, add a **CNAME** named `fitness` pointing to `pavan0710-1.github.io`. Use **DNS only** in Cloudflare. Once GitHub verifies the domain and provisions its certificate, enable **Enforce HTTPS**. Run the workflow again if the first deployment was built for the default project URL.

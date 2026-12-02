@@ -5,9 +5,10 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright-core';
 import { routes, zones } from '../src/content.mjs';
+import { basePath } from './base-path.mjs';
 
 const output = process.env.FORGE_SCREENSHOT_DIR || 'test-results';
-const base = 'http://127.0.0.1:4175';
+const base = 'http://127.0.0.1:4175' + basePath.slice(0, -1);
 const server = spawn('node', ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4175', '--strictPort'], { stdio: 'inherit' });
 let browser;
 let checks = 0;
@@ -28,7 +29,7 @@ try {
   for (let attempt = 0; ; attempt++) {
     if (server.exitCode !== null) throw new Error('Preview server exited');
     try {
-      if ((await fetch(base)).ok) break;
+      if ((await fetch(base + '/')).ok) break;
     } catch { /* startup in progress */ }
     if (attempt >= 35) throw new Error('Preview server did not start');
     await delay(100);

@@ -2,11 +2,13 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createServer } from 'vite';
 import { routes } from '../src/content.mjs';
+import { basePath } from './base-path.mjs';
 
 const entry = await readFile('dist/index.html', 'utf8');
 const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const server = await createServer({
   configFile: false,
+  base: basePath,
   server: { middlewareMode: true, hmr: false, watch: null },
   appType: 'custom',
 });

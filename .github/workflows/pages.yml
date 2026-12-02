@@ -1,0 +1,62 @@
+name: Deploy FORGE to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/configure-pages@v5
+        id: pages
+
+      - run: npm ci
+      - run: npm test
+
+      - run: npm run build
+        env:
+          FORGE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - uses: actions/deploy-pages@v4
+        id: deployment
+
+      - name: Verify published pages
+        env:
+          FORGE_PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          forge_url="${FORGE_PAGES_URL%/}"
+          forge_url="https://${forge_url#*://}"
+          for route in / /facilities/ /timetable/; do
+            page=$(curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 15 "$forge_url$route")
+            expected_path="${route%/}"
+            expected_path="${expected_path:-/}"
+            if [[ $page != *"data-prerender-path=\"$expected_path\""* ]]; then
+              echo "Published page did not contain the expected FORGE content at $route" >&2
+              exit 1
+            fi
+          done

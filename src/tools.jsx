@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Calendar, Check, ChevronLeft, ChevronRight, Clock, MapPin, Plus, X } from 'lucide-react';
 import { brand, classTypes, days, membership, schedule, trainers, zones } from './content.mjs';
 import { makeTrainingPlan, quoteMembership } from './logic.mjs';
-import { Button, Kicker, Modal, PageIntro } from './ui.jsx';
+import { Button, Link, Kicker, Modal, PageIntro } from './ui.jsx';
+import { siteUrl } from './paths.js';
 
 export function Facilities() {
   const [activeId, setActiveId] = useState(zones[0].id);
@@ -24,7 +25,7 @@ export function Facilities() {
     <section className="wrap section explorer" aria-label="Gym explorer">
       <div className="zone-switch" aria-label="Training zones">{zones.map((item, index) => <button type="button" key={item.id} aria-pressed={item.id === activeId} onClick={() => choose(item.id)}><span className="meta">0{index + 1}</span>{item.name}</button>)}</div>
       <div key={zone.id} className="zone-visual">
-        <img src={zone.image} alt={zone.name + ' concept photograph'} width="768" height="512" />
+        <img src={siteUrl(zone.image)} alt={zone.name + ' concept photograph'} width="768" height="512" />
         {zone.hotspots.map(([name, x, y], index) => <button className="hotspot" type="button" key={name} aria-label={name} aria-expanded={activeSpot === index} onClick={() => setSpot(activeSpot === index ? null : index)} style={{ left: x + '%', top: y + '%' }}>{activeSpot === index ? <X size={18} /> : <Plus size={18} />}</button>)}
       </div>
       <div className="zone-info">
@@ -163,7 +164,7 @@ export function Timetable() {
     {booking && <Modal title={booking.step === 'done' ? 'Booking preview complete' : booking.step === 'review' ? 'Review demo booking' : session.title} onClose={() => setBooking(null)}>
       {booking.step === 'details' && <>
         <p>{session.description}</p><div className="session-meta"><span><Calendar size={18} />{fullDate.format(booking.date)}</span><span><Clock size={18} />{session.time} · {session.duration} min · {session.level}</span></div>
-        <div className="coach-mini"><img src={trainer.image} alt="" loading="lazy" /><div><strong>{trainer.name} · {trainer.focus}</strong><p>{trainer.bio}</p><a href={'/trainers#' + trainer.id} className="text-link">View trainer profile <ArrowUpRight size={15} /></a></div></div>
+        <div className="coach-mini"><img src={siteUrl(trainer.image)} alt="" loading="lazy" /><div><strong>{trainer.name} · {trainer.focus}</strong><p>{trainer.bio}</p><Link href={'/trainers#' + trainer.id} className="text-link">View trainer profile <ArrowUpRight size={15} /></Link></div></div>
         <p>{session.spots ? session.spots + ' illustrative spots available.' : 'This sample session is full. Choose another class to try the booking flow.'}</p>
         {session.spots > 0 && <Button onClick={() => go('review')}>Continue to demo booking <ArrowRight size={18} /></Button>}
       </>}
